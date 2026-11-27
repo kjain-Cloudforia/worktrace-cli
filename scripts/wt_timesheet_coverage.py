@@ -53,7 +53,10 @@ def projectIsLogged(projectName, projectHeaderList):
     projectTokenSet = nameTokenSet(projectName)
     for projectHeader in projectHeaderList:
         headerLower = projectHeader.lower()
-        if projectName.lower() in headerLower or projectTokenSet & nameTokenSet(projectHeader):
+        compactHeaderText = re.sub(r"[^a-z0-9]", "", headerLower)
+        compactProjectName = re.sub(r"[^a-z0-9]", "", projectName.lower())
+        if (projectName.lower() in headerLower or projectTokenSet & nameTokenSet(projectHeader)
+                or (len(compactProjectName) >= 4 and compactProjectName in compactHeaderText)):
             return True
     return False
 
