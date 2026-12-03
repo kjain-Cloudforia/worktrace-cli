@@ -243,6 +243,18 @@ The dashboard's **Task Board** module keeps one board per project (seeded from `
 - New project added to `config.json` → run `wt_tasks.py seed` to give it a board.
 - Task Board edits are planning, not deliverables — never a timesheet bullet on their own.
 
+## Artifacts (published pages, grouped by project)
+
+The dashboard's **Artifacts** module lists every claude.ai artifact the user made, one section per project. Data lives at `modules/artifacts/data.json` in the user's data repo.
+
+- **Every time you publish a NEW artifact** (publish_files / publish_version / create_from_type without a slug), register it right after:
+  `python3 ~/Documents/DevPlatform/scripts/wt_artifacts.py add --project "<Project>" --title "<title>" --url "<url>" [--note "..."]`
+  Project = same attribution as the timesheet (friendly name from `config.json`); if unclear, ask. Republishing an existing artifact needs no call unless its title changed (`edit <url> --title ...`).
+- When the user says they shared one (public link / org / people), record it: `edit <url> --shared public|org|users`.
+- Reading: "what artifacts do I have / for project X" → `list [--project X]`. Deleting an artifact → also `remove <url>`.
+- Always go through the CLI (compare-and-swap write); never hand-edit the data file.
+- Making an artifact is not a timesheet item on its own — log the work it documents.
+
 ## Project trigger phrases (WorkTrace-platform-related only)
 
 When the user says one of these phrases (alone or as the opener of a message), load `~/Documents/DevPlatform/PROJECT_NOTES.md` and pick up from its "Open items" section.
